@@ -1,5 +1,3 @@
-# Home
-
 Welcome to the **FleetPy** project! 😍 We offer a framework for Mobility-on-Demand (MoD) fleet simulation. On this page, you could have a brief overview of this framework. The wiki serves as a supplement for [README](https://github.com/TUM-VT/FleetPy#readme).
 
 ## Table of Contents
