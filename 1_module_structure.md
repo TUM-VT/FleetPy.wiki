@@ -1,6 +1,10 @@
 # Module Structure
 
-(TBC) Flowchart of the module will update soon!
+The flowchart of the `FleetPy` can be shown from the following figure.
+
+![Main simulation flow of FleetyPy](./figures/1_flowchart.jpg)
+
+The simulation modules will be selected in the input parameters, which determine the codes to execute during the `step` method of the simulation flow. The simulation creates disaggregated records for vehicles, users, and the infrastructure (if applicable).
 
 ## Simulation Module
 
