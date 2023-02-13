@@ -6,6 +6,12 @@ The flowchart of the `FleetPy` can be shown from the following figure.
 
 The simulation modules will be selected in the input parameters, which determine the codes to execute during the `step` method of the simulation flow. The simulation creates disaggregated records for vehicles, users, and the infrastructure (if applicable).
 
+## Main Directory
+
+* tbc
+
+## Fleet Simulation Code 
+
 ## Simulation Module
 
 There are two general structural flowcharts of simulation flow
@@ -35,3 +41,10 @@ New simulation flows can be derived from FleetSimulationBase
 ## Fleet Control Modules
 
 (TBC) 
+
+## Miscellaneous Contents
+
+They are stored under `src/misc`.
+
+`FleetPy\src\misc\globals.py` stores all global variables that are useful in the simulation.
+
