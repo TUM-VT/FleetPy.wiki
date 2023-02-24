@@ -8,4 +8,6 @@
 
 ## Scenario Set-Up GUI
 
-tbc
+The scenario GUI might help to set up your first scenarios and find all parameters associated with selected modules.
+
+Just run the script. `ScenarioCreatorGUI.py`
