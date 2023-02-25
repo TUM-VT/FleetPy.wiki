@@ -2,9 +2,9 @@
 
 ## General Idea: Set up of a Study
 
-* constant config 
+- `constant_config`: contains all constant parameters
 
-* scenario config 
+- `scenario_config`: consists of the parameters that vary among simulations
 
 ## Scenario Set-Up GUI
 
