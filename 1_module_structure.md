@@ -265,7 +265,91 @@ file: `src\demand\TravelerModels.py`
 
 ## Fleet Control Modules
 
-(TBC) 
+Fleet control modules define how operators of MoD services control their fleets.
+
+Interface methods to the simulation class are defined in the base class `FleetControlBase` in the file `src\fleetctrl\FleetControlBase.py`.
+
+If a new Fleet control class is to be implemented, the new class has to inherit from this base class.
+
+The fleet control module defines how the service is adopted for example with respect to time-triggers or new requests and usually implements how new vehicle routes are assigned to fleet vehicles e.g. by applying an assignment algorithm (VRP) or rebalance the fleet according to expected future demand.
+
+Depending on the setting, different sub-modules can be selected that implement specific aspects of the control tasks. These sub-modules include:
+
+* Assignment-algorithm
+
+* Rebalancing-algorithm
+
+* Charging-tasks
+
+* Long-term reservation tasks
+
+* Dynamic pricing
+
+* Dynamic fleet sizing
+
+In the following the implemented upper level fleet control modules are described, followed by the different sub-modules.
+
+![Impact of different fleet control modules.](./figures/5_fleet_control_impacts.png)
+
+### PoolingInsertionHeuristicOnly
+
+This class applies an Insertion Heuristic, in which new requests are inserted in the currently assigned
+vehicle plans and the insertion with the best control objective value is selected.
+
+IMPORTANT NOTE:
+Both the new and the previously assigned plan are stored and await an instant response of the request. Therefore,
+this fleet control module is only consistent for the ImmediateOfferSimulation class.
+
+file: `src\fleetctrl\PoolingIRSOnly.py`
+
+### RidePoolingBatchOptimizationFleetControlBase
+
+This is a further base class for ride-pooling fleet controls that perform batch optimization algorithm.
+
+THIS CLASS IS FOR INHERITANCE ONLY.
+this class can be used for common ride-pooling studies using a batch assignmant algorithm for optimisation
+triggered in the _time_trigger_request_batch() method
+customers are introduced by the user_request() function, for each customer requesting a trip, either the method
+user_confirms_booking() or user_cancels_request has to be called!
+
+DEPENDING ON THE MODELLED CUSTOMER-FLEETOPERATOR-INTERACTION-FOLLOWING METHODS HAVE TO BE EXTENDED.
+
+* user_request()
+* user_confirms_booking()
+* user_cancels_request()
+* time_trigger()
+
+file: `src\fleetctrl\RidePoolingBatchOptimizationFleetControlBase.py`
+
+### PoolingIRSAssignmentBatchOptimization
+
+Pooling class that combines an immediate response and batch optimization:
+
+* requests enter system continuously
+* offer has to be created immediately by an insertion heuristic
+* request replies immediately
+    -> there can never be 2 requests at the same time waiting for an offer!
+* re-optimization of solution after certain time interval
+
+file: `src\fleetctrl\PoolingIRSAssignmentBatchOptimization.py`
+
+### RidePoolingBatchAssignmentFleetcontrol
+
+This class assigns and returns offers to customer only in batches.
+
+Ride pooling optimisation is called after every optimisation_time_step and offers are created in the time_trigger function.
+
+file: `src\fleetctrl\RidePoolingBatchAssignmentFleetcontrol.py`
+
+### BrokerDecisionCtrl
+
+this fleetcontrol is used for simulations with a central broker which assigns users to operators in the publication
+
+Competition and Cooperation of Autonomous Ridepooling Services: Game-Based Simulation of a Broker Concept; Engelhardt, Malcolm, Dandl, Bogenberger (2022)
+
+therefore, in this fleetcontrol the attribute "add fleet vmt" (the addtional driving distance to serve a customer calculated after the insertion heuristic) is added to the offer parameters which is used by the broker as a decision variable.
+
+file: `src\fleetctrl\BrokerAndExchangeFleetControl.py`
 
 ## Miscellaneous Contents
 
