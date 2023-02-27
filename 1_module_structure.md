@@ -26,7 +26,9 @@ New simulation flows can be derived from FleetSimulationBase by for example over
 
 * short introduction of classes Vehicle, VehicleRouteLeg (they define vehicle trajectory output)
 
-Currently, the following simulation flows can be chosen:
+Currently, the following simulation flows can be chosen.
+
+The simulation module is controlled by the parameter `sim_env`.
 
 ### BatchOfferSimulation
 
@@ -85,7 +87,9 @@ Different network representations (modules) inherit from the base class defined 
 
 ![Impact of different network modules on computational time of routing queries.](./figures/3_network_module_comptime.png)
 
-Following network modules are currently available:
+Following network modules are currently available.
+
+The selected network modules are controlled by the parameter `network_type`.
 
 ### NetworkBasic
 
@@ -180,6 +184,8 @@ All interface methods used during the simulation can be found by exploring the b
 If a new traveler has to be implemented, the class should inherit from `RequestBase`.
 
 In the following some already implemented customer classes are described.
+
+The selected traveler modules are controlled by the parameter `rq_type`.
 
 file: `src\demand\TravelerModels.py`
 
@@ -289,6 +295,8 @@ Depending on the setting, different sub-modules can be selected that implement s
 
 In the following the implemented upper level fleet control modules are described, followed by the different sub-modules.
 
+The selected fleet control module is controlled by the parameter `op_module`.
+
 ![Impact of different fleet control modules.](./figures/5_fleet_control_impacts.png)
 
 ### PoolingInsertionHeuristicOnly
@@ -350,6 +358,30 @@ Competition and Cooperation of Autonomous Ridepooling Services: Game-Based Simul
 therefore, in this fleetcontrol the attribute "add fleet vmt" (the addtional driving distance to serve a customer calculated after the insertion heuristic) is added to the offer parameters which is used by the broker as a decision variable.
 
 file: `src\fleetctrl\BrokerAndExchangeFleetControl.py`
+
+## Fleet Control - Pooling
+
+The ride-pooling batch optimizer is controlled by the parameter `op_rp_batch_optimizer`.
+
+## Fleet Control - Repositioning
+
+The selected repositioning strategy is controlled by the parameter `op_repo_method`.
+
+## Fleet Control - Reservation
+
+The selected reservation strategy is controlled by the parameter `op_reservation_module`.
+
+## Fleet Control - Charging
+
+The selected charging strategy is controlled by the parameter `op_charging_method`.
+
+## Fleet Control - Pricing
+
+The selected pricing strategy is controlled by the parameter `op_dyn_pricing_method`.
+
+## Fleet Control - Fleet Sizing
+
+The selected fleet sizing strategy is controlled by the parameter `op_dyn_fs_method`.
 
 ## Miscellaneous Contents
 
