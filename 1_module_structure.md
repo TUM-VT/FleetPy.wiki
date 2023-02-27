@@ -171,11 +171,97 @@ file: `src/routing/NetworkPartialPreprocessedCpp.py`
 
 ## Traveler Module
 
-(TBC) currently implemented traveler models
+Traveler modules define how customers/requests behave when performing trips in the simulation environment.
 
-* customer output 
+These classes are used to store characteristics of a customer (e.g. behavioral parameters), collect information of a conducted trip during the simulation and writes the information to the user-output file.
 
-* different choice models
+All interface methods used during the simulation can be found by exploring the base class `RequestBase`.
+
+If a new traveler has to be implemented, the class should inherit from `RequestBase`.
+
+In the following some already implemented customer classes are described.
+
+file: `src\demand\TravelerModels.py`
+
+![Impact of different customer models on user statistics.](./figures/4_customer_models.png)
+
+### BasicRequest
+
+This request only performs a mode choice based on if it recieved an offer or not. if an offer is recieved, it accepts the offer. if multiple offers are recieved an error is thrown.
+
+file: `src\demand\TravelerModels.py`
+
+### IndividualConstraintRequest
+
+This request class makes decisions based on hard constraints; individual constraints can be read from demand file columns. If an operator offer satisfies these, it will be accepted. Moreover, it can be used to communicate earliest and latest pick-up time to the operators.
+
+file: `src\demand\TravelerModels.py`
+
+### PriceSensitiveIndividualConstraintRequest
+
+This request class can be used to communicate earliest and latest pick-up time to the operators. Moreover, the requests have a maximum price they are willing to pay.
+
+file: `src\demand\TravelerModels.py`
+
+### WaitingTimeSensitiveLinearDeclineRequest
+
+This request is sensitive to waiting_times:
+
+* all offers are accepted if waiting time is below G_AR_MAX_WT
+
+* all offers are decline if waiting time is higher than G_AR_MAX_WT_2
+
+* linear decrease of probability of acceptance between G_AR_MAX_WT and G_AR_MAX_WT_2
+
+file: `src\demand\TravelerModels.py`
+
+### PreferredOperatorRequest
+
+this request is used for the broker scenarios as base case of (quasi) independent operators. 
+
+The customer chooses:
+
+* self.preferred op, if an offer is recieved from this op
+
+* declines else
+
+This is used to meassure if the unpreferred op was able to create an offer.
+
+Requires simulation class PreferredOperatorSimulation.
+
+file: `src\demand\TravelerModels.py`
+
+### BrokerDecisionRequest
+
+This request class is used for the broker decision simulation where a broker instead of the customer decides on which offer to take.
+
+The broker marks offers, that it has been chosen by the flag G_OFFER_BROKER_FLAG which is unique.
+
+This request class will only accept these marked offers.
+
+Requires simulation class BrokerDecisionSimulation !
+
+file: `src\demand\TravelerModels.py`
+
+### UserDecisionRequest
+
+This request class is used for the easyride user decision simulation.
+
+The user chooses the offer with the lowest overall travel time.
+
+file: `src\demand\TravelerModels.py`
+
+### MasterRandomChoiceRequest
+
+This request class randomly chooses between options.
+
+file: `src\demand\TravelerModels.py`
+
+### SlaveRequest
+
+This request class does not have any choice functionality. (i.e. is used when mode choice is performed outside of FleetPy)
+
+file: `src\demand\TravelerModels.py`
 
 ## Fleet Control Modules
 
