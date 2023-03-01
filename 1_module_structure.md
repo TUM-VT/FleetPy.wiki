@@ -361,27 +361,196 @@ file: `src\fleetctrl\BrokerAndExchangeFleetControl.py`
 
 ## Fleet Control - Pooling
 
+This sub-module defines which algorithm is used to assign and re-optimize vehicle schedules for the ride-pooling use case. By default `AlonsoMoraAssignment` is used.
+
 The ride-pooling batch optimizer is controlled by the parameter `op_rp_batch_optimizer`.
+
+If new batch assignment algorithms are about to be implemented, the class should inherit from the base class `BatchAssignmentAlgorithmBase` in
+
+`src\fleetctrl\pooling\batch\BatchAssignmentAlgorithmBase.py`
+
+which provides all the interface methods that are needed.
+
+### AlonsoMoraAssignment
+
+This algorithm is a variant of the publication
+
+On-demand high-capacity ride-sharing via dynamic trip-vehicle assignment; Alonso-Mora, Javier; Samaranayake, Samitha; Wallar, Alex; Frazzoli, Emilio; Rus, Daniela (2017)
+
+the differences are described in
+
+Speed-up Heuristic for an On-Demand Ride-Pooling Algorithm; Engelhardt, Roman; Dandl, Florian; Bogenberger, Klaus (2020) https://arxiv.org/pdf/2007.14877
+
+file: `src\fleetctrl\pooling\batch\AlonsoMora\AlonsoMoraAssignment.py`
+
+### BatchInsertionHeuristicAssignment
+
+this class uses a simple insertion heuristic to assign requests in batch that havent been assigned before.
+
+file: `src\fleetctrl\pooling\batch\InsertionHeuristic\BatchInsertionHeuristic.py`
 
 ## Fleet Control - Repositioning
 
+This sub-modules is used to select algorithms that distributes idle vehicles to match future expected demand.
+
 The selected repositioning strategy is controlled by the parameter `op_repo_method`.
+
+If new algorithms are to be implemented, the class should inherit from the base class `RepositioningBase` in
+
+`src\fleetctrl\repositioning\RepositioningBase.py`
+
+which provides all the interface methods that are required.
+
+### PavoneHailingRepositioningFC
+
+This class implements an adaption of the real-time rebalancing policy formulated in section 4.3 of
+
+Zhang, R.; Pavone, M. (2016): Control of robotic mobility-on-demand systems. A queueing-theoretical perspective.
+In: The International Journal of Robotics Research 35 (1-3), S. 186–203. DOI: 10.1177/0278364915581863.
+
+The adaption is that the supply side is forecast using arrival forecast and excess vehicles cannot be negative.
+
+file: `src\fleetctrl\repositioning\PavoneHailingFC.py`
+
+### PavoneHailingV2RepositioningFC
+
+This class implements an adaption of the real-time rebalancing policy formulated in section 4.3 of
+
+Zhang, R.; Pavone, M. (2016): Control of robotic mobility-on-demand systems. A queueing-theoretical perspective.
+In: The International Journal of Robotics Research 35 (1-3), S. 186–203. DOI: 10.1177/0278364915581863.
+
+The adaption is that the supply side is forecast using arrival forecast. Moreover, the computation of excess
+vehicles is more complex to allow negative values, but consistent solution during global vehicle shortage.
+
+file: `src\fleetctrl\repositioning\PavoneHailingFC.py`
+
+### DensityRepositioning
+
+This class implements Density Based Repositioning Algorithm described in
+
+Density Based Distribution Model for Repositioning Strategies of Ride Hailing Services; Syed, Arslan Ali; Dandl, Florian; Kaltenhäuser, Bernd; Bogenberger, Klaus (2021); DOI: 10.3389/ffutr.2021.681451
+
+file: `src\fleetctrl\repositioning\FrontiersDensityBasedRepositioning.py`
+
+### AlonsoMoraRepositioning
+
+This class implements the reactive repositioning strategy proposed in 
+
+On-demand high-capacity ride-sharing via dynamic trip-vehicle assignment Javier Alonso-Mora, Samitha Samaranayake, Alex Wallar, Emilio Frazzoli, and Daniela Rus (2016)
+
+Vehicles are sent to locations where customers have been rejected since the last repo time-trigger. Therefore, this algorithm does not require demand forecast.
+
+file: `src\fleetctrl\repositioning\AlonsoMoraRepositioning.py`
 
 ## Fleet Control - Reservation
 
-The selected reservation strategy is controlled by the parameter `op_reservation_module`.
+This modules deals with request pre-booking a trip a long time in advance. As these requests are hard to handle in the online assignment algorithm (a lot of insertion possibilities into current vehicles schedules), those requests are handeled in an additional sub-module.
+
+The selected reservation strategy is controlled by the parameter `op_reservation_module`. By default the module `RollingHorizonReservation` is used.
+
+If new algorithms are to be implemented, the class should inherit from the base class `ReservationBase` in
+
+`src\fleetctrl\reservation\ReservationBase.py`
+
+which provides all the interface methods that are required.
+
+### RollingHorizonReservation
+
+This reservation class treats reservation requests with a naive rolling horizon approach:
+innitially reservation requests are assigned to vehicles by an insertion heuristic;
+this assignment is kept until the simulation time approches the earliest pickup time within the rolling horizon;
+then requests are revealed to the global optimisation and removed from the reservation class.
+
+file: `src\fleetctrl\reservation\RollingHorizon.py`
 
 ## Fleet Control - Charging
 
+This sub-modules deals with algorithms and strategies to sent vehicles to charging stations.
+
 The selected charging strategy is controlled by the parameter `op_charging_method`.
+
+If new algorithms are to be implemented, the class should inherit from the base class `ChargingBase` in
+
+`src\fleetctrl\charging\ChargingBase.py`
+
+which provides all the interface methods that are required.
+
+### ChargingThresholdPublicInfrastructure
+
+This strategy looks through all fleet vehicles an triggers charging tasks in case the soc within a planned route of a vehicle drops below a threshold (G_OP_APS_SOC) the closest charging station possible from this position is considered for charging in case multiple charging operators are present, the offer closest to postion is selected (also with depots).
+
+This strategy is also used in the publication
+
+Simulating Charging Processes of Mobility-On-Demand Services at Public Infrastructure: Can Operators Complement Each Other? Zhang, Yunfei; Engelhardt, Roman; Syed, Arslan-Ali; Dandl, Florian; Hardt, Cornelius; Bogenberger, Klaus (2022) DOI: 10.1109/ITSC55140.2022.9922449
+
+file: `src\fleetctrl\charging\Threshold.py`
 
 ## Fleet Control - Pricing
 
+This sub-module implements strategies that dynamically set fares for trips.
+
 The selected pricing strategy is controlled by the parameter `op_dyn_pricing_method`.
+
+If new algorithms are to be implemented, the class should inherit from the base class `DynamicPrizingBase` in
+
+`src\fleetctrl\pricing\DynamicPricingBase.py`
+
+which provides all the interface methods that are required.
+
+### TimeBaseDP
+
+This strategy sets fares at specific times during the simulation based on an input file.
+
+file: `src\fleetctrl\pricing\TimeBasedDP.py`
+
+### UtilizationBasedDP
+
+This is a utilization dependent pricing scheme, which adjusts the general fare factor. After certain simulation intervals, the current fleet utilization is measured. If the utilization over-(under-)shoots a certain threshold, fares are in-(de-)creased.
+
+file: `src\fleetctrl\pricing\UtilizationBasedDP.py`
 
 ## Fleet Control - Fleet Sizing
 
+This sub-module is used to dynamically active or deactive vehicles. Deactivated vehicles are sent back to the depot and are not available for customer assignments. This can be used model driver shift for example.
+
 The selected fleet sizing strategy is controlled by the parameter `op_dyn_fs_method`.
+
+If new algorithms are to be implemented, the class should inherit from the base class `DynamicFleetSizingBase` in
+
+`src\fleetctrl\fleetsizing\DynamicFleetSizingBase.py`
+
+which provides all the interface methods that are required.
+
+### TimeBasedFS
+
+This strategy activates or deactivates fleet vehicles a specific times during the simulation.
+Information about the timedependent fleetsize has to be given with the file "op_act_fs_file".
+Based on the active fleetsize curve, this strategy activates and deactivates vehicles to fit this curve
+inactive vehicles in depots are selected to charge if a charging station is present
+
+* vehicles are sent to the nearest depots (idle vehicles have priority; other vehicles have to finish their task first (locks their plan))
+* the presence of a charging station has no influence on the depot to be picked!
+
+file: `src\fleetctrl\fleetsizing\TimeBasedFS.py`
+
+### UtilizationBasedFS
+
+this strategy dynamically adopts the active fleet size based on the current fleet utilization
+
+* a target utilization has to be given. fleet size is adopted to fit this utilization ("op_dyfs_target_utilization")
+* an interval around this utilization has to be given which specifies the reaction time of the algorithm ("op_dyfs_target_utilization_interval")
+* if the current utilization exceeds target_utilization + target_utilization intervall
+        vehicles are added until the utilization afterwards corresponds to target_utilization - target_utilization_interval
+* for vehicles to be deactivated the current utilization has to deceed target_utilization - target_utilization_interval
+        for a time interval specified by "op_dyfs_underutilization_interval"
+* if the active fleet size falls below a minimum, specified by "op_dyfs_minimum_active_fleetsize" no more vehicles are deactivated
+
+inactive vehicles in depots are selected to charge if a charging station is present
+
+* vehicles are sent to the nearest depots (idle vehicles have priority; other vehicles have to finish their task first (locks their plan))
+* the presence of a charging station has no influence on the depot to be picked!
+
+file: `src\fleetctrl\fleetsizing\UtilizationBasedFS.py`
 
 ## Miscellaneous Contents
 
