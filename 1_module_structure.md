@@ -66,7 +66,7 @@ file: `src/ImmediateDecisionsSimulation.py`
 
 This fleet simulation class is used in the publication
 
-Competition and Cooperation of Autonomous Ridepooling Services: Game-Based Simulation of a Broker Concept; Engelhardt, Malcolm, Dandl, Bogenberger (2022)
+Competition and Cooperation of Autonomous Ridepooling Services: Game-Based Simulation of a Broker Concept; Engelhardt, Malcolm, Dandl, Bogenberger (2022) DOI:  https://doi.org/10.3389/ffutr.2022.915219
 
 In this case, offers from two different fleetcontrols are collected and a broker decides which of these
 offers will be forwarded to the customer.
@@ -269,6 +269,24 @@ This request class does not have any choice functionality. (i.e. is used when mo
 
 file: `src\demand\TravelerModels.py`
 
+### ParcelRequestBase
+
+This is a base class for parcels that are represented as travelers.
+
+file: `src\demand\TravelerModels.py`
+
+### BasicParcelRequest
+
+This parcel request can be used only for a single operator. It always accepts an offer coming from this operator.
+
+file: `src\demand\TravelerModels.py`
+
+### SlaveParcelRequest
+
+This parcel request class does not have any choice functionality. For coupled frameworks only!
+
+file: `src\demand\TravelerModels.py`
+
 ## Fleet Control Modules
 
 Fleet control modules define how operators of MoD services control their fleets.
@@ -353,11 +371,78 @@ file: `src\fleetctrl\RidePoolingBatchAssignmentFleetcontrol.py`
 
 this fleetcontrol is used for simulations with a central broker which assigns users to operators in the publication
 
-Competition and Cooperation of Autonomous Ridepooling Services: Game-Based Simulation of a Broker Concept; Engelhardt, Malcolm, Dandl, Bogenberger (2022)
+Competition and Cooperation of Autonomous Ridepooling Services: Game-Based Simulation of a Broker Concept; Engelhardt, Malcolm, Dandl, Bogenberger (2022) DOI:  https://doi.org/10.3389/ffutr.2022.915219
 
 therefore, in this fleetcontrol the attribute "add fleet vmt" (the addtional driving distance to serve a customer calculated after the insertion heuristic) is added to the offer parameters which is used by the broker as a decision variable.
 
 file: `src\fleetctrl\BrokerAndExchangeFleetControl.py`
+
+### RPPFleetControlFullInsertion
+
+this class is used in the paper
+
+Integrating Parcel Deliveries into a Ride-Pooling Service - An Agent-Based Simulation Study; Fehn, Engelhardt, Dandl, Bogenberger, Busch (2022) DOI: https://doi.org/10.1016/j.tra.2022.103580
+
+Parcel deliveries are integrated in a ride-pooling service. No explicit time constraints are assumed for parcel pick-ups and drop-offs.
+
+Parcels are picked up and dropped off, when vehicles pass by origin or destination during passenger transport
+the "closeness" of vehicle routes to parcels is defined by the parameter G_OP_PA_ASSTH (between 0 and 1, with 1 reflecting that parcel o and d is directly on the vehicle route).
+
+G_OP_PA_OBASS (bool) describes the integration. if False, an insertion of parcels into vehicle routes is only allowed, when no passenger is on board.
+
+This class represents the CDPA strategy in the paper. origin and destination of parcels are directly inserted, when vehicle pass by.
+
+the fleet control requires an immediate descision process in the simulation class
+
+file: `src\fleetctrl\RPPFleetControl.py`
+
+### RPPFleetControlSingleStopInsertion
+
+this class is used in the paper
+
+Integrating Parcel Deliveries into a Ride-Pooling Service - An Agent-Based Simulation Study; Fehn, Engelhardt, Dandl, Bogenberger, Busch (2022) DOI: https://doi.org/10.1016/j.tra.2022.103580
+
+Parcel deliveries are integrated in a ride-pooling service. No explicit time constraints are assumed for parcel pick-ups and drop-offs.
+
+Parcels are picked up and dropped off, when vehicles pass by origin or destination during passenger transport
+the "closeness" of vehicle routes to parcels is defined by the parameter G_OP_PA_ASSTH (between 0 and 1, with 1 reflecting that parcel o and d is directly on the vehicle route).
+
+G_OP_PA_OBASS (bool) describes the integration. if False, an insertion of parcels into vehicle routes is only allowed, when no passenger is on board.
+
+This class represents the SDPA strategy in the paper. origin and destination of parcels are added to vehicle schedules independently from each other. if a vehicle passes by origin, it is inserted into the route to pick up the parcel. The destination is only inserted if the corresponding vehicle passes also the destination some time later during the simulation.
+
+In case not all parcels could be delivered (but are already pick up), remaining parcels are delivered at the time specified by G_OP_PA_REDEL.
+
+This class reflects the SDPA strategy in the paper.
+
+The fleet control requires an immediate descision process in the simulation class.
+
+file: `src\fleetctrl\RPPFleetControl.py`
+
+### RPPFleetControlSingleStopInsertionGuided
+
+this class is used in the paper
+
+Integrating Parcel Deliveries into a Ride-Pooling Service - An Agent-Based Simulation Study; Fehn, Engelhardt, Dandl, Bogenberger, Busch (2022) DOI: https://doi.org/10.1016/j.tra.2022.103580
+
+Parcel deliveries are integrated in a ride-pooling service. No explicit time constraints are assumed for parcel pick-ups and drop-offs.
+
+Parcels are picked up and dropped off, when vehicles pass by origin or destination during passenger transport
+the "closeness" of vehicle routes to parcels is defined by the parameter G_OP_PA_ASSTH (between 0 and 1, with 1 reflecting that parcel o and d is directly on the vehicle route).
+
+G_OP_PA_OBASS (bool) describes the integration. if False, an insertion of parcels into vehicle routes is only allowed, when no passenger is on board.
+
+This class represents the SDPA strategy in the paper. origin and destination of parcels are added to vehicle schedules independently from each other. If a vehicle passes by origin, it is inserted into the route to pick up the parcel. The destination is only inserted if the corresponding vehicle passes also the destination some time later during the simulation.
+
+In comparison to the class `RPPFleetControlSingleStopInsertion`, the descision to deliver a parcel that is onboard of a vehicle is coupled to assignment process of passengers. Thereby, when assigning passengers it is also checked if a route with also delivering the parcels would fit the "closeness" criteria.
+
+In case not all parcels could be delivered (but are already pick up), remaining parcels are delivered at the time specified by G_OP_PA_REDEL.
+
+This class reflects the CDPA strategy in the paper.
+
+The fleet control requires an immediate descision process in the simulation class.
+
+file: `src\fleetctrl\RPPFleetControl.py`
 
 ## Fleet Control - Pooling
 
