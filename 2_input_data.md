@@ -320,6 +320,16 @@ epsg:code
 
 * This file only contains one line and contains the epsg-code 'code', which is valid for the pos_x, pos_y in the nodes.csv.
 
+### edges_td_att.csv
+
+This file specifies edge travel times at specific simulation times. 
+
+Column Name | Data Type | Description
+-- | -- | --
+from_node | int | ID of origin node of a street edge
+to_node | int | ID of destination node of a street edge
+travel_time | float | travel duration on street edge in seconds
+
 ### NN_FASTEST_TT.NPY / NN_FASTEST_DISTANCE.NPY
 
 Fully preprocessed (according to the fastest route) node-to-node travel time or distance tables are saved as 2D-Numpy arrays.
