@@ -1,4 +1,12 @@
+General notes about the units:
 
+- If it is time: The unit is seconds starting from midnight. Some examples:
+    - 0: 12 am (midnight)
+    - 16871.94: about 4.40 am in the morning
+    - 36600.32: about 10.07 am in the morning
+
+- If it is fare: The unit is in cents.
+    - 100: 1 Euro
 
 parameter | data type | description
 -- | -- | --
