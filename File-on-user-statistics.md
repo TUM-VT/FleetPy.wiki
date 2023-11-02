@@ -1,3 +1,5 @@
+In this page, parameters in the file `1_user_stats.csv` are described. 
+
 General notes about the units:
 
 - If it is time: The unit is seconds starting from midnight. Some examples:
