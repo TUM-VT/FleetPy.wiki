@@ -4,6 +4,8 @@
 
 tbc
 
+[linkthis](https://github.com/TUM-VT/FleetPy/wiki/1_module_structure#network-module)
+
 ## Vehicle Trajectory Statistics
 
 tbc
