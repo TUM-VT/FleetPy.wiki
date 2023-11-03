@@ -65,35 +65,35 @@ reservation users | int | Number of pre-booked bookings
 reservation pax | int | Number of pre-booked travellers
 served reservation users [%] | float | Fraction of those pre-booked bookings, that the operator served
 served reservation pax [%] | float | Fraction of those pre-booked traveller bookings, that the operator served
-online users | int | Number of on-demand travellers
+online users | int | Number of on-demand bookings
 online pax | int | Number of on-demand travellers
 served online users [%] | float | Fraction of those on-demand bookings, that the operator served
 served online pax [%] | float | Fraction of those on-demand travellers, that the operator served
 % created offers | float | Fraction of bookings that have received an offer by the operator. This is different to the parameter modal_split, since passengers can also reject the offer by the operator.
-utility |   | TODO
-travel time | float | Average travel time for all bookings served by this operator in seconds
-travel distance | float | Average distance for all bookings served by this operator in seconds TODO
-waiting time | float | Average waiting time (difference between request and pickup time) in seconds
-waiting time from ept | float | Average waiting time (difference between earliest pickup and pickup time) in seconds
+utility | float  | TODO (outdated)
+travel time | float | Average travel time for all bookings served by this operator in seconds ($ \frac{1}{number\_users} \sum_{i \in R_{served}} (\text{drop\_off\_time}_i - \text{pick\_up\_time}_i)$ )
+travel distance | float | Average distance for all bookings served by this operator in seconds TODO (Currently not computed)
+waiting time | float | Average waiting time (difference between request and pickup time) in seconds ($ \frac{1}{number\_users} \sum_{i \in R_{served}} (\text{pick\_up\_time}_i - \text{rq\_time}_i)$ )
 waiting time (median) | float | Median waiting time (difference between request and pickup time) in seconds
 waiting time (90% quantile) | float | 90% quantile for waiting time (difference between request and pickup time) in seconds
-detour time | float | Average detour time (difference between travel time and direct travel time) in seconds
-rel detour | float | This is computed in the following way: $\frac{(\text{travel time} - \text{direct travel time})}{\text{direct travel time}}$
-% fleet utilization | float | Fraction of simulation time a vehicle is not idle
+waiting time from ept | float | Average waiting time (difference between earliest pickup and pickup time) in seconds ($ \frac{1}{number\_users} \sum_{i \in R_{served}} (\text{pick\_up\_time}_i - \text{earliest\_pick\_up\_time}_i)$ )
+detour time | float | Average detour time (difference between travel time and direct travel time) in seconds ($ \frac{1}{number\_users} \sum_{i \in R_{served}} (\text{drop\_off\_time}_i - \text{pick\_up\_time}_i - \text{direct\_travel\_time}_i) - \text{boarding\_time}$ )
+rel detour | float | Average relative detour ($ \frac{100 [\%]}{number\_users} \sum_{i \in R_{served}} ( (\text{drop\_off\_time}_i - \text{pick\_up\_time}_i - \text{direct\_travel\_time}_i - \text{boarding\_time} ) /  \text{direct\_travel\_time}_i )$ )
+% fleet utilization | float | Fraction of simulation time fleet vehicles are not idle
+vehicle revenue hours [Fzg h] | float | Overall vehicle hours spent by vehicles actively serve bookings (states: boarding, waiting, route, repositioning)
 rides per veh rev hours | float | The number of travellers divided by the revenue hours
 rides per veh rev hours rq | float | The number of bookings divided by the revenue hours
 total vkm | float | Total kilometres driven by all vehicles of the operator
-occupancy | float | Average number of passengers in the vehicle
-occupancy rq | float | Average number of bookings in the vehicle
+occupancy | float | Distance weighted average number of passengers in the vehicle ($\sum_{i \in vehicle\_driving\_legs}N_i^{passengers} \cdot \text{driven\_distance}_i / \sum_{i \in vehicle\_driving\_legs} \text{driven\_distance}_i$)
+occupancy rq | float | Distance weighted average number of bookings in the vehicle ($\sum_{i \in vehicle\_driving\_legs}N_i^{bookings} \cdot \text{driven\_distance}_i / \sum_{i \in vehicle\_driving\_legs} \text{driven\_distance}_i$)
 % empty vkm | float | Percentage of km that vehicles drove around empty. This includes both repositioning (see next parameter) and empty trips when approaching to a booking.
-% repositioning vkm | float | Percentage of vehicle km for repositioning
-customer direct distance [km] | float | Sum of traveller distance of fastest route
-saved distance [%] | float | This is computed in this way: $\frac{\text{customer direct distance} - \text{fleet vkm}}{\text{customer direct distance}}$
-trip distance per fleet distance | float | This is computed in this way: $\frac{\text{sum of total travel distance}}{\text{total vehicle km}}$
-trip distance per fleet distance (no reloc) | float | This is computed in this way: $\frac{\text{sum of total travel distance}}{\text{total vehicle km} * (1 - \\% \text{ reposition vkm})}$
+% repositioning vkm | float | Percentage of vehicle km only used for repositioning
+customer direct distance [km] | float | Sum of all served traveller distances on their corresponding fastest route
+saved distance [%] | float | Meassure for pooling efficiency. This is computed in this way: $\frac{\text{customer direct distance} - \text{fleet vkm}}{\text{customer direct distance}}$
+trip distance per fleet distance | float | This is computed in this way: $\frac{\text{customer direct distance}}{\text{total vehicle km}}$
+trip distance per fleet distance (no reloc) | float | This is computed in this way: $\frac{\text{customer direct distance}}{\text{total vehicle km} * (1 - \% \text{ reposition vkm})}$
 avg driving velocity [km/h] | float | Average vehicle velocity
-avg trip velocity [km/h] | float | This is computed in this way: $\frac{\text{total direct travel distance}}{\text{total travel times}}$ This can be useful for comparing different modes of transport
-vehicle revenue hours [Fzg h] | float | Hours that the vehicles serve bookings
+avg trip velocity [km/h] | float | This is computed in this way: $\frac{\text{customer direct distance}}{\text{total travel times}}$ This can be useful for comparing travel speeds of different modes of transport
 total toll | int | If there is a toll in a region, then this is the total toll that has been paid by the operator during the simulation
 mod revenue | int | Sum of all booking fares
 mod fix costs | int | Sum of fixed costs of the operator
@@ -103,5 +103,5 @@ total external emission costs | int | OUTDATED
 parking cost | int | OUTDATED
 toll | int | OUTDATED
 customer in vehicle distance | float | Sum of kilometres travelled by costumers. Note that is is different to the distance that vehicles drove with a costumer in them: If two costumers shared a ride, this ride is counted double into this parameter.
-shared rides [%] | float | Percentage of bookings in which one experiences a shared ride
+shared rides [%] | float | Percentage of bookings that shared part of their ride with at least one other booking
 
