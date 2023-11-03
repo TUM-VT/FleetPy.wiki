@@ -91,7 +91,7 @@ occupancy rq | float | Distance weighted average number of bookings in the vehic
 customer direct distance [km] | float | Sum of all served traveller distances on their corresponding fastest route
 saved distance [%] | float | Meassure for pooling efficiency. This is computed in this way: $\frac{\text{customer direct distance} - \text{fleet vkm}}{\text{customer direct distance}}$
 trip distance per fleet distance | float | This is computed in this way: $\frac{\text{customer direct distance}}{\text{total vehicle km}}$
-trip distance per fleet distance (no reloc) | float | This is computed in this way: $\frac{\text{customer direct distance}}{\text{total vehicle km} * (1 - \% \text{ reposition vkm})}$
+trip distance per fleet distance (no reloc) | float | This is computed in this way: $\frac{\text{customer direct distance}}{\text{total vehicle km} * (1 - \\% \text{ reposition vkm})}$
 avg driving velocity [km/h] | float | Average vehicle velocity
 avg trip velocity [km/h] | float | This is computed in this way: $\frac{\text{customer direct distance}}{\text{total travel times}}$ This can be useful for comparing travel speeds of different modes of transport
 total toll | int | If there is a toll in a region, then this is the total toll that has been paid by the operator during the simulation
