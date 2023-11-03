@@ -53,7 +53,7 @@ modal_state | integer | 0 if monomodal trip, else TODO
 
 
 
-### Output file for standard evaluations
+### Output file for general evaluations
 
 The parameters in the file `standard_eval.csv` are described in the following table:
 
