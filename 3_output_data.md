@@ -10,17 +10,14 @@ tbc
 
 ## Standard Evaluations
 
-In this section we explain the parameters of the output files.
 
-General notes about the units:
+In this section, we provide an overview of the output file parameters.
 
-- Time: The unit is seconds starting from midnight. Some examples:
-    - 0: 12 am (midnight)
-    - 16871.94: about 4.40 am in the morning
-    - 36600.32: about 10.07 am in the morning
-- Distance: The unit is meters, unless otherwise stated.
-- Fare: The unit is in cents.
-    - 100: 1 Euro
+General notes about units:
+- Time: Measured in seconds from midnight, where 0 represents 12 am (midnight), 16871.94 is approximately 4:40 am, and 36600.32 corresponds to around 10:07 am.
+- Distance: Measured in meters, unless specified otherwise.
+- Fare: Expressed in cents, with 100 cents equaling 1 Euro.
+
 
 ### Output file on user statistics
 
