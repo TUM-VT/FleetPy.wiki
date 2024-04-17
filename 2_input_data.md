@@ -10,7 +10,7 @@ Input data files are stored in the `data`-folder. Example files can be found the
 
 * {network_name} denotes the title of a network
 * there are various routing-modules which are based on different preprocessing scripts; the preprocessed data are also saved in the respective network directory
-* the specification of all network csv and geojson files is given in the respective files under `documentation/data_specification/*.md`
+* the specification of all network csv and geojson files is given in this wiki under `2_input_data/data_specification/`
 * each network has to have following mandatory directory and file structure:
 <br/>`data/networks/`
 <br/>`data/networks/{network_name}/`
