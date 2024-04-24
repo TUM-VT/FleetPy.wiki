@@ -2,7 +2,7 @@
 
 Data files provide structured inputs, which are necessary to describe e.g., networks, zones, customer demand, vehicles, infrastructure, etc. Data files are loaded along with the modules in the initialization of the simulation (e.g., FleetSimulationBase, the parent class for the core simulation).
 
-The files to be loaded for a simulation can be selected in the scenario config files (see `4_scenario_setup`).
+The files to be loaded for a simulation can be selected in the scenario config files (see `1_scenario_setup`).
 
 Input data files are stored in the `data`-folder. Example files can be found there. Generally, data-files are included in git-ignore.
 In the following the to the corresponding path specifactions for the input files are given while under 'Data Specification' the data format of the files is described.
