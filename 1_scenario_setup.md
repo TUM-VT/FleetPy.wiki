@@ -43,7 +43,7 @@ You can follow these steps to build your own first scenario:
 1.   Go to `./studies` and create your own study directory.
 2.   In this directory, create another directory called scenarios. 
 3.   Then, copy a `constant_config` and `scenario_config` from the examples. 
-4.   If you have already set up your own network and demand data, replace the respective entries and save. If not, you can create your own network and MOD demand. However, keep the example network for now and play around with the fleet size or …
+4.   If you have already set up your own network and demand data, replace the respective entries and save. If not, you can create your own network and MOD demand. However, keep the example network for now and play around with the fleet size, vehicle types or number of operators. For more information on how to modify these attributes, check the description of the parameter _op_fleet_composition_ in [Input_Parameters](https://github.com/TUM-VT/FleetPy/blob/main/Input_Parameters.md)
 
 Note: the `./.gitignore` is set to ignore changes in the data in the scenarios directory. This choice was made to keep the repository size manageable. Some request files with millions of trips are larger than the whole code base. Feel free to share input and output data on public servers.
 
