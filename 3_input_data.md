@@ -95,7 +95,7 @@ In the following the to the corresponding path specifications for the input file
 ## Infrastructure Data
 
 * infrastructure data can be used to add additional information to certain network nodes, e.g. access points for customers, boarding points, charging stations, depots, parking spaces
-* the format of these data files are specified in this wiki under `2_input_data/Data Specification/`
+* the format of these data files are specified in the next Section `Data Specification`
 * {gis_name} reflects the spatial area of the data and in this directory, all data are referenced by coordinates
 * if the data are stored in another reference system then WGS84, a crs.info is saved as well
 <br/> `data/infra/`
@@ -105,7 +105,7 @@ In the following the to the corresponding path specifications for the input file
 <br/> `data/infra/{gis_name}/boarding_points.geojson`
 <br/> `data/infra/{gis_name}/public_charging_stations.geojson`
 <br/> `data/infra/{gis_name}/depots.geojson`
-* after matching to a network, the respective files are saved in csv file in the {network_name} directory subdirectory
+* After matching to a network, the respective files are saved in csv file in the {network_name} directory subdirectory
 <br/> `data/infra/{gis_name}/{network_name}`
 <br/> `data/infra/{gis_name}/{network_name}/access_points.csv`
 <br/> `data/infra/{gis_name}/{network_name}/boarding_points.csv`
@@ -175,7 +175,7 @@ share_active_fleet_size | float | share of fleet that should be active at this t
 
 ### agg_X.csv
 
-Mandatory attributes with explanation of data types.
+Mandatory attributes with the explanation of data types.
 {fc method} has to be specified in the scenario inputs with the variable G_FC_TYPE
 
 Column Name | Data Type | Description
@@ -211,19 +211,19 @@ perfect_pax | these "forecasts" are generated from actual aggregation of trip fi
 
 ### boarding_points.csv
 
-Mandatory attributes with explanation of data types.
+Mandatory attributes with the explanation of data types.
 
 Column Name | Data Type | Description
 -- | -- | --
 node_index | int | index of node in network which is a boarding point (BEWARE: should be unique!)
 
 Definition:
-boarding points are all network nodes where operators are allowed to perform boarding processes.
-if no boarding points are given/treated directly, mostly all network nodes are considered to be boarding points.
+boarding points are all network nodes where operators can perform boarding processes.
+if no boarding points are given/treated directly, mostly all network nodes are considered boarding points.
 
 ## charging events
 
-TODO!
+tbc
 
 ## depots
 
@@ -329,7 +329,7 @@ Column Name | Data Type | Description
 -- | -- | --
 from_node | int | ID of origin node of a street edge
 to_node | int | ID of destination node of a street edge
-travel_time | float | travel duration on street edge in seconds
+edge_tt | float | travel duration on street edge in seconds
 
 ### NN_FASTEST_TT.NPY / NN_FASTEST_DISTANCE.NPY
 
