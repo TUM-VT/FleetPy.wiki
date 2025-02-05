@@ -21,5 +21,5 @@ TUM-VT authors are shown in _italics_.
 
 ## External Publications
 * Schröder, Daniel; Kaspi, Mor (2024): Quantifying the external costs of autonomous on-demand ride pooling services. In Case Studies on Transport Policy 18, p.101302. DOI: https://doi.org/10.1016/j.cstp.2024.101302
-* Wang, Yiming (2024): Assessing the impacts of fleet sizing and matching strategies for Shared Automated Vehicles (SAVs) in mixed mobility systems using an agent-based simulation approach (Master Thesis; TU Delft). DOI: https://doi.org/10.4233/uuid:dee95ae4-0be9-4cd0-a90f-ef7d7f8a8653
-* Ruijter, A.J.F (2024): Two-Sided Dynamics in Ridesourcing Markets (PhD Thesis; TU Delft)
+* Wang, Yiming (2024): Assessing the impacts of fleet sizing and matching strategies for Shared Automated Vehicles (SAVs) in mixed mobility systems using an agent-based simulation approach (Master Thesis; TU Delft).
+* Ruijter, A.J.F (2024): Two-Sided Dynamics in Ridesourcing Markets (PhD Thesis; TU Delft) DOI: https://doi.org/10.4233/uuid:dee95ae4-0be9-4cd0-a90f-ef7d7f8a8653
