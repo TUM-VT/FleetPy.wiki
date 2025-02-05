@@ -19,3 +19,4 @@ If you want to extend the framework, email [roman.engelhardt@tum.de](mailto:roma
 -   5_interface: introduce the user interface with other simulation tools 💪
 -   6_project_contribution: how you could contribute to the project 😎
 -   7_release_notes: important versions! ✔
+-   8_Featured_publications_using_Fleetpy: conference/journal papers & theses that used Fleetpy
