@@ -1,7 +1,8 @@
 In this section, we provide a chronological list of journal and conference publications and relevant theses that have employed _FleetPy_. We distinguish between publications authored by researchers from the Chair of Traffic Engineering at the Technical University of Munich (TUM-VT) and those by external users. If you have a publication using _FleetPy_ that is not included and would like to see it featured, please send us an email at roman.engelhardt@tum.de or florian.dandl@tum.de!
 
 ## Publications with TUM-VT members as (co-)authors
-* Engelhardt, Roman; Dandl, Florian; Syed, Arslan-Ali; Zhang, Yunfei; Fehn, Fabian; Wolf, Fynn; Bogenberger, Klaus (2022): FleetPy: A Modular Open-Source Simulation Tool for Mobility On-Demand Services. DOI: https://doi.org/10.48550/arXiv.2207.14246
+TUM-VT authors are shown in _italics_.
+* _Engelhardt, Roman_; _Dandl, Florian_; _Syed, Arslan-Ali_; _Zhang, Yunfei_; _Fehn, Fabian_; _Wolf, Fynn_; _Bogenberger, Klaus_ (2022): FleetPy: A Modular Open-Source Simulation Tool for Mobility On-Demand Services. DOI: https://doi.org/10.48550/arXiv.2207.14246
 * Zhang, Yunfei; Engelhardt, Roman; Syed, Arslan-Ali; Dandl, Florian; Hardt, Cornelius; Bogenberger, Klaus (2022): Simulating Charging Processes of Mobility-On-Demand Services at Public Infrastructure: Can Operators Complement Each Other?. In IEEE ITSC, DOI: https://doi.org/10.1109/ITSC55140.2022.9922449
 * Engelhardt, Roman; Dandl, Florian; Bogenberger, Klaus (2022): Simulating Ride-Pooling services with pre-booking and on-demand customers. Available at: https://arxiv.org/pdf/[2210.06972](https://arxiv.org/pdf/2210.06972)
 * Dandl, Florian (2022): Operation and Regulation of Autonomous Mobility-on-Demand Systems (PhD Thesis; TU Munich). Available at: https://mediatum.ub.tum.de/1639389)
@@ -16,8 +17,7 @@ In this section, we provide a chronological list of journal and conference publi
 * Ding, Chenhao; Dandl, Florian; Bogenberger, Klaus (2024): Predicting Offers for Mobility-on-Demand Services: A Machine Learning–Based Approach. In TRB 2025 Annual Meeting. No public access yet. Available at: https://mediatum.ub.tum.de/doc/1765899/1765899.pdf
 * Engelhardt, Roman (2024): Autonomous Ride-Pooling-Services in Urban Environments: Operational Strategies and Simulation (PhD Thesis; TU Munich). Available at: https://mediatum.ub.tum.de/1755168
 * Ng, Max T.M.; Engelhardt, Roman; Dandl, Florian; Volakakisa, Vasileios; Mahmassani, Hani S.; Bogenberger, Klaus (2024). Semi-on-Demand Off-Peak Transit Services with Shared Autonomous Vehicles — Service Planning, Simulation, and Analysis in Munich, Germany. Preprint. Available at: https://doi.org/10.48550/arXiv.2408.10547
-
-
+* Ng, Max T.M.; Mahmassani, Hani S.; Verbas, Ömer; Cokyasarb, Taner; Engelhardt, Roman (2024): Redesigning Large-Scale Multimodal Transit Networks with Shared Autonomous Mobility Services. In Transportation Research Part C. DOI: https://doi.org/10.1016/j.trc.2024.104575
 
 ## External Publications
 * Schröder, Daniel; Kaspi, Mor (2024): Quantifying the external costs of autonomous on-demand ride pooling services. In Case Studies on Transport Policy 18, p.101302. DOI: https://doi.org/10.1016/j.cstp.2024.101302
