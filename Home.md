@@ -11,12 +11,12 @@ If you want to extend the framework, email [roman.engelhardt@tum.de](mailto:roma
 
 
 ## Table of Contents
-
+-   0_Fleetpy_for_dummies: Why using Fleetpy? How can it be useful to you? 🧠
 -   1_scenario_setup: describes how to set up a scenario including different inputs ⛏
--   2_module_structure: introduce the modules of FleetPy 🗒
--   3_input_data: introduce the input data for the simulation ⚗
--   4_output_data: introduce the output data from the simulation 🧪
--   5_interface: introduce the user interface with other simulation tools 💪
+-   2_module_structure: introduces the modules of FleetPy 🗒
+-   3_input_data: introduces the input data for the simulation ⚗
+-   4_output_data: introduces the output data from the simulation 🧪
+-   5_interface: introduces the user interface with other simulation tools 💪
 -   6_project_contribution: how you could contribute to the project 😎
 -   7_release_notes: important versions! ✔
 -   8_Featured_publications_using_Fleetpy: conference/journal papers & theses that used Fleetpy
