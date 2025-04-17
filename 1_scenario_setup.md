@@ -36,6 +36,15 @@ In general, the used modules determine which data input files and simple paramet
 
 Examples of this structure are provided in the directory `FleetPy/studies/example_study/scenarios`. For testing purposes, most scenario files just contain a single scenario. However, the file `example_ir_heuristics_repositioning.csv` includes 2 scenarios, which differ by some parameters. The remaining parameters to run this simulation are defined in the `constant_config_ir_repo.csv` file.
 
+## Benchmark Data Sets
+
+Input data and corresponding example scenario files are available for large-scale case studies of Manhattan, NY, Chicago, IL, and Munich, Germany.
+This data can be used as benchmark data sets to test and compare new algorithms or to set up large-scale simulations quickly.
+The FleetPy input data can be downloaded here and has to be copied into the FleetPy/data folder:
+- Manhattan: https://doi.org/10.5281/zenodo.15187906
+- Chicago: https://doi.org/10.5281/zenodo.15189440 
+- Munich:  https://doi.org/10.5281/zenodo.15195726
+
 ## Creating your first own scenario (for beginner users)
 
 You can follow these steps to build your own first scenario:
