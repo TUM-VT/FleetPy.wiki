@@ -18,7 +18,7 @@ There’s no need to build a full MoD simulation environment from scratch—Flee
 * 🔁 You can benchmark your solution against other strategies (some of them already implemented in Fleetpy)
 * 🌐 You can easily test your algorithm in different network settings and with various demand levels.
 
-> **Coming Soon**: We’ll be releasing large-scale network and demand datasets from multiple cities to support more robust and diverse testing scenarios.
+> **New Datasets**: We recently released network and demand datasets for Munich, Manhattan, and Chicago. They are available in this [Zenodo Repository](https://zenodo.org/communities/tum-vt/records?q=&l=list&p=1&s=10&sort=newest). Example simulation scenarios are available in the [Studies folder](https://github.com/TUM-VT/FleetPy/tree/Florian/merge_for_v1/studies) 
 
 ### 🏙️ 2. Planners & Researchers Interested in MoD Impact Analysis
 Are you more focused on the broader picture—like how a MoD service would affect transportation in your city? Want to test scenarios with different fleet sizes, vehicle types, or depot locations?
