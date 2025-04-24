@@ -20,6 +20,7 @@ TUM-VT authors are shown in _italics_.
 * Ng, Max T.M.; Mahmassani, Hani S.; Verbas, Ömer; Cokyasarb, Taner; _Engelhardt, Roman_ (2024): Redesigning Large-Scale Multimodal Transit Networks with Shared Autonomous Mobility Services. In Transportation Research Part C. DOI: https://doi.org/10.1016/j.trc.2024.104575
 
 ## External Publications
-* Schröder, Daniel; Kaspi, Mor (2024): Quantifying the external costs of autonomous on-demand ride pooling services. In Case Studies on Transport Policy 18, p.101302. DOI: https://doi.org/10.1016/j.cstp.2024.101302
-* Wang, Yiming (2024): Assessing the impacts of fleet sizing and matching strategies for Shared Automated Vehicles (SAVs) in mixed mobility systems using an agent-based simulation approach (Master Thesis; TU Delft).
+* Schröder, Daniel; Kaspi, Mor (2024): Quantifying the external costs of autonomous on-demand ride pooling services. In Case Studies on Transport Policy 18, DOI: https://doi.org/10.1016/j.cstp.2024.101302
+* Wang, Yiming (2024): Assessing the impacts of fleet sizing and matching strategies for Shared Automated Vehicles (SAVs) in mixed mobility systems using an agent-based simulation approach (Master Thesis; TU Delft). Link: https://resolver.tudelft.nl/uuid:4fe4a285-973a-4722-ab95-8c80bb33869c
 * Ruijter, A.J.F (2024): Two-Sided Dynamics in Ridesourcing Markets (PhD Thesis; TU Delft) DOI: https://doi.org/10.4233/uuid:dee95ae4-0be9-4cd0-a90f-ef7d7f8a8653
+* Yasa, Doga; Tangirala, Nagacharan Teja; Koll, Allois (2024): Analysis of Heterogeneous Fleets with Autonomous and Human-Driven Vehicles. In IEEE ITSC, DOI: https://doi.org/10.1109/ITSC58415.2024.10919607.
