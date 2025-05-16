@@ -11,7 +11,7 @@ In the following the to the corresponding path specifications for the input file
 
 * {network_name} denotes the title of a network
 * there are various routing-modules which are based on different preprocessing scripts; the preprocessed data are also saved in the respective network directory
-* the specification of all network csv and geojson files is given in this wiki under `2_input_data/Data Specification/`
+* the specification of all network csv and geojson files is given in this wiki under `3_input_data/Data Specification/`
 * each network has to have following mandatory directory and file structure:
 <br/>`data/networks/`
 <br/>`data/networks/{network_name}/`
@@ -42,7 +42,7 @@ In the following the to the corresponding path specifications for the input file
 * spatial aggregation into zones is necessary for several use cases, e.g. vehicle repositioning, pricing, tolling, NFD clustering
 * {zone_system_name} denotes the name of a GIS zone division
 * in the {network_name} subdirectory, the GIS data are matched to an existing network
-* definition of respective file formats in this wiki under `2_input_data/Data Specification/`
+* definition of respective file formats in this wiki under `3_input_data/Data Specification/`
 * data structure:
 <br/> `data/zones/`
 <br/> `data/zones/{zone_system_name}/`
@@ -65,7 +65,7 @@ In the following the to the corresponding path specifications for the input file
 ### Trip/Request/User Data
 
 * the script matching trip data to a given network {network_name} can be found in src/demand/pp/
-* see in this wiki under `2_input_data/Data Specification/trips` for a format specification of trips_X.csv (where "X" can be replaced with any title given to the trip file)
+* see in this wiki under `3_input_data/Data Specification/trips` for a format specification of trips_X.csv (where "X" can be replaced with any title given to the trip file)
 * data structure:
 <br/> `data/demand/{data_title}/matched/`
 <br/> `data/demand/{data_title}/matched/{network_name}/`
@@ -76,7 +76,7 @@ In the following the to the corresponding path specifications for the input file
 * {zone_system_name} refers to the name of a zone-system definition
 * {temporal_resolution} refers to the time aggregation given in "hh_mm"
 * different forecasts methods are saved as different columns; "trips" refers to a perfect forecast for the given spatio-temporal resolution
-* see in this wiki under `2_input_data/Data Specification/agg_X.csv` for a format specification of agg_X.csv (where "X" can be replaced with any title given to the forecast file)
+* see in this wiki under `3_input_data/Data Specification/agg_X.csv` for a format specification of agg_X.csv (where "X" can be replaced with any title given to the forecast file)
 * data structure:
 <br/> `data/demand/{data_title}/aggregated/`
 <br/> `data/demand/{data_title}/aggregated/{zone_system_name}/`
@@ -87,7 +87,7 @@ In the following the to the corresponding path specifications for the input file
 ## Vehicle Data
 
 * saving vehicle data on the server reduces the time to research for new studies
-* specification in this wiki under `2_input_data/Data Specification/vehicle_type.csv`
+* specification in this wiki under `3_input_data/Data Specification/vehicle_type.csv`
 <br/> `data/vehicles/`
 <br/> `data/vehicles/EV_type1_20200411.csv`
 <br/> `data/vehicles/EV_type2_20200411.csv`
@@ -121,14 +121,14 @@ tbc
 ### Active Fleet Size Data
 
 * can be used for simulations with flexible fleet size, where fleet size is time controlled
-* specification in this wiki under `2_input_data/Data Specification/active_vehicles.csv`
+* specification in this wiki under `3_input_data/Data Specification/active_vehicles.csv`
 <br/> `data/fleetctrl/elastic_fleet_size/`
 <br/> `data/fleetctrl/elastic_fleet_size/active_vehicle_sample.csv`
 
 ### Initial Vehicle Distribution
 
 * can be used to specify the vehicle distribution of the initially created vehicles
-* specification in this wiki under `2_input_data/Data Specification/init_veh_dist.csv`
+* specification in this wiki under `3_input_data/Data Specification/init_veh_dist.csv`
 * {network_name} corresponds to the network the nodes of the init distribution are matched onto
 <br/> `data/fleetctrl/initial_vehicle_distribution/`
 <br/> `data/fleetctrl/initial_vehicle_distribution/{network_name}/init_veh_dist.csv`
