@@ -20,7 +20,7 @@ TUM-VT authors are shown in _italics_.
 * Ng, Max T.M.; Mahmassani, Hani S.; Verbas, Ömer; Cokyasarb, Taner; _Engelhardt, Roman_ (2024): Redesigning Large-Scale Multimodal Transit Networks with Shared Autonomous Mobility Services. In Transportation Research Part C. DOI: https://doi.org/10.1016/j.trc.2024.104575
 * Ng, Max T.M.; _Engelhardt, Roman_, _Dandl, Florian_; Volakakis, Vasileios; Mahmassani, Hani S.; Bogenberger Klaus (2026): Semi-on-demand off-peak transit services with shared autonomous vehicles—service planning, simulation, and analysis in Munich, Germany. In Transportation Research Part C.
 * _Engelhardt, Roman_; _Dandl, Florian_; _Syed, Arslan Ali_; _Ding, Chenhao_; _Alvarez-Ossorio Martinez, Santiago_; _Zhang, Yunfei_; _Hamdy, Hoda_; _Brodersen Joel_, _Chen, Zhipu_; _Bogenberger, Klaus_ (2026): FleetPy: an open source simulator for reproducible research on mobility-on-demand services. In European Transport Research Review.
-* de Ruijter, Arjan; _Dandl, Florian_; _Engelhardt, Roman; _Bogenberger, Klaus_; Geržinič, Nejc; van Lint, Hans; Cats, Oded (2026): Two-sided dynamics in duopolistic ridesourcing markets with private and pooled rides. In npj Sustainable Mobility and Transport.
+* de Ruijter, Arjan; _Dandl, Florian_; _Engelhardt, Roman_; _Bogenberger, Klaus_; Geržinič, Nejc; van Lint, Hans; Cats, Oded (2026): Two-sided dynamics in duopolistic ridesourcing markets with private and pooled rides. In npj Sustainable Mobility and Transport.
 
 ## External Publications
 * Schröder, Daniel; Kaspi, Mor (2024): Quantifying the external costs of autonomous on-demand ride pooling services. In Case Studies on Transport Policy 18, DOI: https://doi.org/10.1016/j.cstp.2024.101302
