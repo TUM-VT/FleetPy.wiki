@@ -18,7 +18,7 @@ TUM-VT authors are shown in _italics_.
 * _Engelhardt, Roman_ (2024): Autonomous Ride-Pooling-Services in Urban Environments: Operational Strategies and Simulation (PhD Thesis; TU Munich). Available at: https://mediatum.ub.tum.de/1755168
 * Ng, Max T.M.; _Engelhardt, Roman_; _Dandl, Florian_; Volakakis, Vasileios; Mahmassani, Hani S.; _Bogenberger, Klaus_ (2024). Semi-on-Demand Off-Peak Transit Services with Shared Autonomous Vehicles — Service Planning, Simulation, and Analysis in Munich, Germany. Preprint. Available at: https://doi.org/10.48550/arXiv.2408.10547
 * Ng, Max T.M.; Mahmassani, Hani S.; Verbas, Ömer; Cokyasarb, Taner; _Engelhardt, Roman_ (2024): Redesigning Large-Scale Multimodal Transit Networks with Shared Autonomous Mobility Services. In Transportation Research Part C. DOI: https://doi.org/10.1016/j.trc.2024.104575
-* Brodersen, J., Dandl, F., Stadler, C., & Bogenberger, K. (2026). Analyzing the impact of travel time estimations for large-scale mobility-on-demand systems in stochastic urban networks. Transportmetrica B: Transport Dynamics, 14(1). https://doi.org/10.1080/21680566.2026.2718462 
+* _Brodersen, J._, _Dandl, F._, Stadler, C., & _Bogenberger, K._ (2026). Analyzing the impact of travel time estimations for large-scale mobility-on-demand systems in stochastic urban networks. Transportmetrica B: Transport Dynamics, 14(1). https://doi.org/10.1080/21680566.2026.2718462 
 
 ## External Publications
 * Schröder, Daniel; Kaspi, Mor (2024): Quantifying the external costs of autonomous on-demand ride pooling services. In Case Studies on Transport Policy 18, DOI: https://doi.org/10.1016/j.cstp.2024.101302
