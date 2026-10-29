@@ -1,4 +1,4 @@
-# Interfaces with other Tools
+![alt](url)# Interfaces with other Tools
 
 ## FleetPy–SUMO Coupling
 
@@ -136,7 +136,8 @@ The simulation advances according to the SUMO simulation clock. At each simulati
 
 The main sequence is:
 
-![FleetPy–SUMO Coupling](figures/5_Framework_Coupling.png)
+<img width="1654" height="926" alt="5_Framework_Coupling" src="https://github.com/user-attachments/assets/f133150c-f4ca-4ac9-8417-a8567d5210c4" />
+
 
 - Vehicles waiting for insertion are represented at the beginning of their first edge.
 - Vehicles that are neither present in SUMO nor pending insertion retain their previous FleetPy position.
